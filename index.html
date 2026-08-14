@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Final Number</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="case-file">
+        <p class="confidential">CONFIDENTIAL • CASE #027</p>
+
+        <h1>THE FINAL NUMBER</h1>
+
+        <div class="divider"></div>
+
+        <section class="story">
+            <h2> Detective's Report</h2>
+
+            <p>
+                Detective Miller has recovered a locked safe containing
+                crucial evidence.
+            </p>
+
+            <p>
+                He's already discovered the first two numbers of the
+                combination.
+            </p>
+
+            <p class="important">
+                But the final number is missing.
+            </p>
+
+            <p>
+                The safe will permanently lock after
+                <strong>3 failed attempts.</strong>
+            </p>
+
+            <p class="mission">
+                Can you crack the code?
+            </p>
+        </section>
+
+        <section class="safe-area">
+
+            <div class="safe">
+                <div class="safe-title">EVIDENCE SAFE</div>
+
+                <div class="combination">
+                    <span>4</span>
+                    <span>7</span>
+                    <span id="mystery-number">?</span>
+                </div>
+
+                <div class="safe-lock">🔒</div>
+            </div>
+
+        </section>
+
+        <section class="game">
+
+            <p class="attempts-title">ATTEMPTS REMAINING</p>
+
+            <div class="attempts" id="attempts">
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+            </div>
+
+            <label for="guess">ENTER THE FINAL NUMBER</label>
+
+            <div class="input-area">
+                <input
+                    type="number"
+                    id="guess"
+                    min="1"
+                    max="100"
+                    placeholder="?"
+                >
+
+                <button onclick="checkGuess()">SUBMIT</button>
+            </div>
+
+            <p id="message">Detective Miller is waiting...</p>
+
+        </section>
+
+        <button id="restartButton" onclick="restartGame()">
+             PLAY AGAIN
+        </button>
+
+    </div>
+
+    <footer>
+        <p>CASE FILE #027 • THE FINAL NUMBER</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
