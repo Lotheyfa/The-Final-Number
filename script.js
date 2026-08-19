@@ -3,7 +3,7 @@ let attemptsLeft;
 
 function startGame() {
 
-    secretNumber = Math.floor(Math.random() * 100) + 1;
+    secretNumber = Math.floor(Math.random() * 10);
 
     attemptsLeft = 3;
 
@@ -26,10 +26,10 @@ function checkGuess() {
 
     const guess = Number(document.getElementById("guess").value);
 
-    if (guess < 1 || guess > 100 || !guess) {
+    if (guess < 0 || guess > 9 || isNaN(guess)) {
 
         document.getElementById("message").textContent =
-            "🔎 Detective's note: Enter a number between 1 and 100.";
+            "🔎 Detective's note: Enter a number between 0 and 9.";
 
         return;
     }
@@ -44,7 +44,7 @@ function checkGuess() {
 
         document.getElementById("message").innerHTML =
             "🔓 <strong>SAFE UNLOCKED!</strong><br>" +
-            "You cracked the code! Detective Miller can retrieve the evidence. ⭐";
+            "You cracked the code! Detective Miller can retrieve the evidence.";
 
         document.getElementById("mystery-number").textContent =
             secretNumber;
@@ -57,20 +57,15 @@ function checkGuess() {
     }
 
 
-    if (attemptsLeft === 0) {
+    if (attemptsLeft <= 0) {
+    document.getElementById("message").textContent =
+        "🔒 LOCKED! Detective Miller needs 10 seconds...";
 
-        document.getElementById("message").innerHTML =
-            "🔒 <strong>SAFE LOCKED.</strong><br>" +
-            "You've used all three attempts. The final number was " +
-            secretNumber +
-            ". Case failed.";
+    document.getElementById("guess").disabled = true;
 
-        document.getElementById("mystery-number").textContent =
-            secretNumber;
-
-        document.getElementById("guess").disabled = true;
-
-        document.getElementById("restartButton").style.display = "block";
+    setTimeout(() => {
+        startGame();
+    }, 10000);
 
         return;
     }
@@ -79,13 +74,13 @@ function checkGuess() {
     if (guess > secretNumber) {
 
         document.getElementById("message").textContent =
-            "🔎 Too high. Detective's evidence suggests a smaller number.";
+            " Too high. Detective's evidence suggests a smaller number.";
     }
 
     else {
 
         document.getElementById("message").textContent =
-            "🔎 Too low. Detective's evidence suggests a larger number.";
+            " Too low. Detective's evidence suggests a larger number.";
     }
 
 }
